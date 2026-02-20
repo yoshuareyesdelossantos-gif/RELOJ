@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #000000, #00ccff);
+}
+
+.clock {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background: #f8f8f8;
+    border-radius: 50%;
+    border: 10px solid #2f363e;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.1), 
+                0 20px 50px rgba(0,0,0,0.5);
+}
+
+
+.center-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #2f363e;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+}
+
+.numbers span {
+    position: absolute;
+    inset: 15px;
+    text-align: center;
+    transform: rotate(calc(30deg * var(--i)));
+}
+
+.numbers span b {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    transform: rotate(calc(-30deg * var(--i))); /* Endereza el número */
+}
+
+
+.hand {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    top: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    transform: translate(-50%, -100%);
+}
+
+.hand i {
+    position: absolute;
+    border-radius: 8px;
+    bottom: 0;
+}
+
+
+.hour { width: 8px; height: 70px; }
+.hour i { width: 100%; height: 100%; background: #333; }
+
+
+.minute { width: 4px; height: 90px; }
+.minute i { width: 100%; height: 100%; background: #666; }
+
+
+.second { width: 2px; height: 100px; }
+.second i { width: 100%; height: 100%; background: #e91e63; }
